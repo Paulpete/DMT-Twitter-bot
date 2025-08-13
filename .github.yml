@@ -1,0 +1,32 @@
+name: DMT Twitter Bot
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"  # Runs every 15 minutes
+  workflow_dispatch:        # Allows manual trigger
+
+jobs:
+  run-bot:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repo
+      uses: actions/checkout@v3
+
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: "3.10"
+
+    - name: Install dependencies
+      run: pip install tweepy requests
+
+    - name: Run bot
+      env:
+        TOKEN_ADDRESS: ${{ secrets.TOKEN_ADDRESS }}
+        TW_API_KEY: ${{ secrets.TW_API_KEY }}
+        TW_API_SECRET: ${{ secrets.TW_API_SECRET }}
+        TW_ACCESS_TOKEN: ${{ secrets.TW_ACCESS_TOKEN }}
+        TW_ACCESS_SECRET: ${{ secrets.TW_ACCESS_SECRET }}
+        TW_BEARER_TOKEN: ${{ secrets.TW_BEARER_TOKEN }}
+      run: python bot.py
