@@ -1,0 +1,11 @@
+DMT-TwitterBot/
+│
+├── bot.py                    # Main bot script
+├── memes/                    # Folder for meme images
+│   ├── meme1.png
+│   ├── meme2.jpg
+│   └── meme3.png
+│
+└── .github/
+    └── workflows/
+        └── bot.yml           # GitHub Actions workflow file
